@@ -2,8 +2,8 @@ import sys, json
 from collections import deque
 
 P = dict(
-    buyers_min=20, age_min=80, age_max=500, rq_min=6.0, rq_max=32.0,
-    vel_slots=250, vel_mult=1.8, buyvol_min=2.0, buy_sell_ratio=1.5,
+    buyers_min=25, age_min=80, age_max=500, rq_min=6.0, rq_max=32.0,
+    vel_slots=250, vel_mult=1.8, buyvol_min=4.0, buy_sell_ratio=1.5,
     sell_share_max=0.42, entry_frac=0.25, add_frac=0.12,
     add_price_step=1.03, add_gap=10, max_adds=4, conc_cap=0.85,
     trail=0.25, stop=0.88, hold_max=400, stale_slots=350,
