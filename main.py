@@ -5,12 +5,12 @@ P = dict(
     buyers_min=30, age_min=80, age_max=500, rq_min=6.0, rq_max=32.0,
     vel_slots=250, vel_mult=1.8, buyvol_min=2.0, buy_sell_ratio=1.5,
     sell_share_max=0.42, entry_frac=0.25, add_frac=0.12,
-    add_price_step=0.90, add_gap=5, max_adds=0, conc_cap=0.60,
+    add_price_step=1.03, add_gap=10, max_adds=4, conc_cap=0.85,
     trail=0.25, stop=0.88, hold_max=400, stale_slots=350,
     harvest1=1.8, harvest2=2.8, harvest_frac=0.5,
     brake1=0.25, brake2=0.35, cooldown=600, max_entries=3,
-    slippage=4000, entry_chunks=4, add_chunks=1,
-    vel60_min=0.0, accel_min=0.0, ub60_min=0,
+    slippage=4000, entry_chunks=1, add_chunks=1,
+    vel60_min=0.0, accel_min=0.0, ub60_min=0, add_gain_min=0.85, add_dip=0.05, add_buy_min=1.0,
 )
 
 class Coin:
@@ -182,6 +182,8 @@ class Bot:
                 c = self.coins.get(mint)
                 if c: c.last_exit = slot
                 del self.pos[mint]
+            elif slot - self.pos[mint].last_add_slot > 60:
+                self.pos[mint].pending_buy = 0
         eq = self.equity()
         if eq > self.peak_eq: self.peak_eq = eq
         dd = 1.0 - eq / self.peak_eq if self.peak_eq > 0 else 0.0
@@ -230,12 +232,15 @@ class Bot:
                 c = self.coins.get(mint); h = self.holdings[mint]; ps = self.pos[mint]
                 if not c or c.complete or c.price <= 0: continue
                 if ps.adds >= p['max_adds'] or ps.pending_buy > 0: continue
+                if p['add_dip'] > 0 and c.price > ps.last_add_price: ps.last_add_price = c.price
                 if slot - ps.last_add_slot < p['add_gap']: continue
-                if c.price < ps.last_add_price * p['add_price_step']: continue
+                if p['add_dip'] > 0:
+                    if c.price > ps.last_add_price * (1.0 - p['add_dip']): continue
+                elif c.price < ps.last_add_price * p['add_price_step']: continue
                 avg = h['cost'] * 1e9 / h['tokens'] if h['tokens'] else 0.0
-                if avg > 0 and c.price < avg * 1.03: continue
+                if avg > 0 and c.price < avg * p['add_gain_min']: continue
                 buy, sell = self.window(c, slot, p['vel_slots'])
-                if buy < 3.0 or (sell > 0 and buy / sell < 1.5): continue
+                if buy < p['add_buy_min'] or (sell > 0 and buy / sell < 1.2): continue
                 if h['cost'] >= p['conc_cap'] * eq: continue
                 stake = min(0.0085 * c.rq, p['add_frac'] * eq, self.cash * 0.85)
                 if dd > p['brake1']: stake *= 0.5
