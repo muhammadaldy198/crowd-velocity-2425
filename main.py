@@ -2,12 +2,12 @@ import sys, json
 from collections import deque
 
 P = dict(
-    buyers_min=25, age_min=80, age_max=500, rq_min=10.0, rq_max=32.0,
+    buyers_min=25, age_min=80, age_max=500, rq_min=11.0, rq_max=32.0,
     vel_slots=250, vel_mult=1.8, buyvol_min=4.0, buy_sell_ratio=1.5,
     sell_share_max=0.42, entry_frac=0.25, add_frac=0.12,
     add_price_step=1.03, add_gap=10, max_adds=5, conc_cap=0.85,
-    trail=0.25, stop=0.88, hold_max=400, stale_slots=350,
-    harvest1=1.8, harvest2=2.8, harvest_frac=0.1,
+    trail=0.25, stop=0.86, hold_max=400, stale_slots=350,
+    harvest1=1.8, harvest2=2.8, harvest_frac=0.05,
     brake1=0.25, brake2=0.35, cooldown=250, max_entries=3,
     slippage=4000, entry_chunks=1, add_chunks=1,
     vel60_min=0.0, accel_min=0.0, ub60_min=0, add_gain_min=0.85, add_dip=0.05, add_buy_min=1.0,
