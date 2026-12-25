@@ -2,15 +2,15 @@ import sys, json
 from collections import deque
 
 P = dict(
-    buyers_min=25, age_min=80, age_max=500, rq_min=11.0, rq_max=36.0,
-    vel_slots=250, vel_mult=1.8, buyvol_min=4.0, buy_sell_ratio=1.5,
+    buyers_min=25, age_min=80, age_max=434, rq_min=11.0, rq_max=36.2,
+    vel_slots=250, vel_mult=1.8, buyvol_min=2.0, buy_sell_ratio=1.5,
     sell_share_max=0.42, entry_frac=0.25, add_frac=0.12,
-    add_price_step=1.03, add_gap=10, max_adds=5, conc_cap=0.85,
-    trail=0.25, stop=0.86, hold_max=400, stale_slots=350,
-    harvest1=1.8, harvest2=2.8, harvest_frac=0.0,
-    brake1=0.25, brake2=0.35, cooldown=300, max_entries=3,
+    add_price_step=1.03, add_gap=9, max_adds=13, conc_cap=0.85,
+    trail=0.23, stop=0.86, hold_max=415, stale_slots=350,
+    harvest1=2.0, harvest2=2.8, harvest_frac=0.72,
+    brake1=0.25, brake2=0.35, cooldown=308, max_entries=3,
     slippage=4000, entry_chunks=1, add_chunks=1,
-    vel60_min=0.0, accel_min=0.0, ub60_min=0, add_gain_min=0.9, add_dip=0.04, add_buy_min=1.0,
+    vel60_min=0.0, accel_min=0.0, ub60_min=0, add_gain_min=0.922, add_dip=0.04, add_buy_min=1.0,
 )
 
 class Coin:
